@@ -1,0 +1,293 @@
+================================================================================
+                    ⚡ SKILLFORGE PROJECT DOCUMENTATION
+================================================================================
+
+PROJECT NAME: SkillForge
+TAGLINE: Empowering careers through intelligent assessment
+VERSION: 1.0.0
+TYPE: Full-Stack Web Application
+PURPOSE: Smart Competency Diagnostic Platform for Employment Matching
+
+================================================================================
+                            PROJECT OVERVIEW
+================================================================================
+
+SkillForge is a comprehensive employment platform that provides:
+- AI-powered job matching and recommendations
+- Skill gap analysis and assessment
+- Personalized training recommendations
+- Skills verification and certification
+- Real-time market insights
+- Adaptive learning pathways
+
+The platform helps job seekers identify strengths, bridge skill gaps, and 
+connect with suitable employment opportunities while supporting UN SDG 4 
+(Quality Education).
+
+================================================================================
+                        TECHNOLOGY STACK
+================================================================================
+
+BACKEND TECHNOLOGIES:
+--------------------
+1. Python 3.8+
+   - Primary backend language
+   - Used for business logic, API endpoints, data processing
+
+2. Flask 3.0.0
+   - Web framework for Python
+   - Handles routing, request/response
+   - Template rendering with Jinja2
+   - Session management
+
+3. PostgreSQL 12+
+   - Primary database
+   - Relational data storage
+   - ACID compliance
+   - Complex queries and relationships
+
+4. SQLAlchemy 2.0.23
+   - ORM (Object-Relational Mapping)
+   - Database abstraction layer
+   - Model definitions
+   - Query builder
+
+5. Flask-SQLAlchemy 3.1.1
+   - Flask integration for SQLAlchemy
+   - Database session management
+   - Model binding
+
+FRONTEND TECHNOLOGIES:
+---------------------
+1. HTML5
+   - Semantic markup
+   - Responsive structure
+   - Accessibility features
+
+2. CSS3
+   - Custom styling
+   - Gradient backgrounds
+   - Animations and transitions
+   - Responsive design
+   - Grid and Flexbox layouts
+
+3. JavaScript (Vanilla)
+   - Form handling
+   - AJAX requests
+   - Dynamic UI updates
+   - Client-side validation
+
+4. Jinja2 Templates
+   - Server-side templating
+   - Dynamic content rendering
+   - Template inheritance
+   - Control structures
+
+
+NEXT.JS FRONTEND (Prototype):
+-----------------------------
+1. Next.js 16.0.2
+   - React framework with App Router
+   - Server-side rendering
+   - API routes
+   - File-based routing
+
+2. React 19.2.0
+   - UI component library
+   - Component-based architecture
+   - Hooks for state management
+
+3. TypeScript 5.x
+   - Type safety
+   - Better IDE support
+   - Compile-time error checking
+
+4. Tailwind CSS 4
+   - Utility-first CSS framework
+   - Responsive design
+   - Custom theming
+
+5. React Query (TanStack Query) 5.90.8
+   - Data fetching and caching
+   - State management
+   - Automatic refetching
+
+6. Recharts 3.4.1
+   - Data visualization
+   - Charts and graphs
+   - Interactive visualizations
+
+7. Zod 4.1.12
+   - Schema validation
+   - Type-safe validation
+   - Runtime type checking
+
+AI & EXTERNAL SERVICES:
+----------------------
+1. Google Gemini AI (google-generativeai 0.3.2)
+   - Question generation
+   - AI-powered job matching
+   - Content analysis
+   - Natural language processing
+
+2. Indeed API
+   - Job listings integration
+   - Real-time job data
+   - Salary information
+
+3. Google Jobs API
+   - Job search integration
+   - Multiple job sources
+   - Location-based search
+
+4. Coursera API
+   - Course recommendations
+   - Learning content
+
+5. Udemy API
+   - Course catalog
+   - Skill-based courses
+
+6. edX API
+   - Academic courses
+   - University content
+
+7. LinkedIn Learning (via RapidAPI)
+   - Professional development
+   - Business skills
+
+PYTHON LIBRARIES:
+-----------------
+1. Werkzeug 3.0.1
+   - WSGI utility library
+   - Security helpers
+   - Password hashing
+
+2. psycopg2-binary 2.9.9
+   - PostgreSQL adapter
+   - Database connectivity
+
+3. python-dotenv 1.0.0
+   - Environment variable management
+   - Configuration loading
+
+4. requests 2.32.3
+   - HTTP library
+   - API calls
+   - External service integration
+
+5. beautifulsoup4 4.12.3
+   - HTML parsing
+   - Web scraping (if needed)
+
+6. lxml 5.1.0
+   - XML/HTML processing
+   - Fast parsing
+
+TESTING FRAMEWORKS:
+------------------
+1. Jest 30.2.0
+   - JavaScript unit testing
+   - Component testing
+
+2. React Testing Library 16.3.0
+   - React component testing
+   - User interaction testing
+
+3. Playwright 1.56.1
+   - End-to-end testing
+   - Browser automation
+   - Cross-browser testing
+
+CODE QUALITY TOOLS:
+------------------
+1. ESLint 9
+   - JavaScript linting
+   - Code quality checks
+
+2. Prettier 3.6.2
+   - Code formatting
+   - Consistent style
+
+3. TypeScript Compiler
+   - Type checking
+   - Compile-time validation
+
+================================================================================
+                        DATABASE ARCHITECTURE
+================================================================================
+
+DATABASE: PostgreSQL
+DATABASE NAME: neur_nova (can be changed to skillforge)
+
+TABLES (10 main tables):
+-----------------------
+
+1. USER
+   - User authentication and profiles
+   - Fields: id, email, password_hash, first_name, last_name, phone,
+            expected_ctc, current_ctc, is_active, created_at, updated_at
+   - Purpose: Job seeker accounts
+
+2. COMPANY
+   - Company authentication and profiles
+   - Fields: id, email, password_hash, company_name, contact_person,
+            phone, website, industry, is_active, created_at, updated_at
+   - Purpose: Employer accounts
+
+3. CANDIDATE
+   - Assessment results and profiles
+   - Fields: id, user_id, timestamp, overall_score, assessment_answers,
+            expected_ctc, current_ctc, created_at, updated_at
+   - Purpose: Store assessment results
+
+4. SKILL
+   - Available skills for assessment
+   - Fields: id, name, category, created_at
+   - Categories: Technical, Soft, Analytics, Domain
+   - Purpose: Skill taxonomy
+
+5. CANDIDATE_SKILL
+   - Individual skill scores
+   - Fields: id, candidate_id, skill_id, score, created_at
+   - Purpose: Link candidates to skill scores
+
+6. JOB
+   - Job listings
+   - Fields: id, company_id, title, company, experience_years,
+            salary_range, salary_min, salary_max, location, description,
+            job_url, source, indeed_job_key, created_at, updated_at
+   - Purpose: Job opportunities
+
+7. COURSE
+   - Training courses
+   - Fields: id, title, provider, duration, level, format_type, price,
+            description, created_at, updated_at
+   - Purpose: Learning resources
+
+8. ASSESSMENT
+   - Assessment questions
+   - Fields: id, skill_id, question, options (array), correct_answer,
+            points, created_at
+   - Purpose: Question bank
+
+9. MARKET_INSIGHT
+   - Market trends and data
+   - Fields: id, insight_type, name, value, score, rank,
+            created_at, updated_at
+   - Purpose: Market intelligence
+
+10. ASSOCIATION TABLES
+    - job_skills: Many-to-many (jobs ↔ skills)
+    - course_skills: Many-to-many (courses ↔ skills)
+
+RELATIONSHIPS:
+-------------
+- User → Candidate (One-to-Many)
+- Company → Job (One-to-Many)
+- Candidate → CandidateSkill (One-to-Many)
+- Skill → CandidateSkill (One-to-Many)
+- Skill → Assessment (One-to-Many)
+- Job ↔ Skill (Many-to-Many via job_skills)
+- Course ↔ Skill (Many-to-Many via course_skills)
+
